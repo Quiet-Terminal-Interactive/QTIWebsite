@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import raw from '../../content/license.md?raw';
+---
+<Base title="QTI General License 3.0 (Markdown)" description="The QTI General License 3.0 as Markdown source, for including in repositories.">
+  <section class="page-head">
+    <div class="wrap wrap-narrow">
+      <span class="eyebrow">Legal</span>
+      <h1 class="h1">QTI General License 3.0, in Markdown</h1>
+      <p class="muted">The same licence as plain Markdown. Save it as <code class="mono">LICENSE.md</code> in your repository.</p>
+      <div class="btn-row" style="margin-top:28px">
+        <a class="btn btn-primary" href="/license.md" download="LICENSE.md">Download .md <span class="arrow">↓</span></a>
+        <button class="btn" type="button" data-copy>Copy to clipboard</button>
+        <a class="btn" href="/license/">Formatted version</a>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap wrap-narrow">
+      <pre class="src"><code id="license-src">{raw}</code></pre>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const btn = document.querySelector('[data-copy]') as HTMLButtonElement;
+  btn?.addEventListener('click', async () => {
+    const text = document.getElementById('license-src')?.textContent ?? '';
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = 'Copied';
+    } catch {
+      btn.textContent = 'Copy failed';
+    }
+    setTimeout(() => (btn.textContent = 'Copy to clipboard'), 2000);
+  });
+</script>
+
+<style>
+  .src {
+    margin: 0; padding: clamp(18px, 3vw, 28px); border-radius: var(--radius-lg);
+    background: var(--bg-sunken); border: 1px solid var(--line);
+    font: 0.85rem/1.65 var(--font-mono); color: var(--text-muted);
+    white-space: pre-wrap; word-break: break-word; overflow-x: auto;
+  }
+</style>

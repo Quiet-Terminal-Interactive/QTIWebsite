@@ -1,0 +1,61 @@
+---
+import { site, nav, socials, legal } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="spectrum-bar"></div>
+  <div class="wrap">
+    <div class="top">
+      <div class="about">
+        <a href="/" class="brand" aria-label="Home">
+          <img src={site.logoMark} alt="" width="36" height="36" />
+          <span>Quiet Terminal<br />Interactive</span>
+        </a>
+        <p class="muted">An indie game studio in the UK.</p>
+        <a class="btn" href="https://discord.com/invite/mxBCtjbWKu" rel="noopener">Join our Discord <span class="arrow">→</span></a>
+      </div>
+
+      <div class="cols">
+        <div>
+          <h3 class="eyebrow">Studio</h3>
+          <ul>
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            <li><a href="/open-source/">Open-source tools</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="eyebrow">Follow</h3>
+          <ul>{socials.map((s) => <li><a href={s.href} rel="noopener">{s.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <h3 class="eyebrow">Legal</h3>
+          <ul>{legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <span>© {year} {site.name}</span>
+      <span class="mono faint">$ echo "{site.tagline.toLowerCase()}"</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--bg-sunken); margin-top: 0; }
+  .spectrum-bar { border-radius: 0; height: 2px; opacity: 0.9; }
+  .top { display: grid; grid-template-columns: 1.1fr 1.6fr; gap: 48px; padding-block: 72px 56px; }
+  .about { display: grid; gap: 20px; align-content: start; justify-items: start; }
+  .brand { display: flex; gap: 14px; align-items: center; text-decoration: none; font: 700 1.05rem/1.15 var(--font-display); letter-spacing: -0.01em; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .cols ul { list-style: none; display: grid; gap: 10px; margin-top: 18px; }
+  .cols a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; transition: color .2s; }
+  .cols a:hover { color: var(--text); }
+  .bottom {
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+    border-top: 1px solid var(--line); padding-block: 24px 32px; font-size: 0.85rem; color: var(--text-faint);
+  }
+  @media (max-width: 860px) { .top { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .cols { grid-template-columns: 1fr 1fr; } }
+</style>

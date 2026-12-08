@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Media from '../components/Media.astro';
+import { team } from '../data/team';
+
+const principles = [
+  ['Let players work it out', 'We’d rather leave something for you to find than explain it in a pop-up.'],
+  ['Mood first', 'We care more about what a place feels like to be in than how it looks in a trailer.'],
+  ['Start with “what if?”', 'Each game starts from one odd question. We follow it even when the answer turns out to be awkward to build.'],
+  ['Worth remembering', 'We want people to still be thinking about a game, or laughing about it, a week after they stop playing.'],
+];
+---
+<Base title="Studio" description="Who works at Quiet Terminal Interactive, and what we care about when we make games.">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Studio</span>
+      <h1 class="h1">About the studio</h1>
+      <p class="lede">
+        Quiet Terminal Interactive is an indie game studio in the United Kingdom, started in February 2025. We write our own engine and tools, so when a game needs something unusual we can add it ourselves.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap">
+      <Media src="https://cdn.quietterminal.co.uk/misc/QTIBanner.jpg" alt="The Quiet Terminal team at work" ratio="21 / 9" class="banner" need="Studio banner · 2520×1080 JPG" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead label="How we work" title="Four rules of thumb" />
+      <ol class="principles reveal">
+        {principles.map(([t, d], i) => (
+          <li>
+            <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h3">{t}</h3>
+            <p class="muted">{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section" id="team">
+    <div class="wrap">
+      <SectionHead label="Team" title="The team" />
+      <div class="grid grid-3 reveal">
+        {team.map((m) => (
+          <article class="member">
+            <Media src={m.img} alt={`Portrait of ${m.name}`} ratio="4 / 5" />
+            <div class="member-body">
+              <h3 class="h3">{m.name}</h3>
+              <p class="mono role">{m.role}</p>
+              <p class="muted bio">{m.bio}</p>
+              <a class="link-arrow" href={m.link.href} rel="noopener">{m.link.label} <span>↗</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="card join">
+        <div>
+          <h2 class="h3">Want to work with us?</h2>
+          <p class="muted">We aren’t hiring at the moment. If you’re an artist or developer and have an idea for working together, send us a message anyway.</p>
+        </div>
+        <a class="btn btn-primary" href="/contact/?topic=work">Message us <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  :global(.banner) { border-radius: var(--radius-lg); }
+  .principles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); }
+  .principles li { padding: 32px 32px 32px 0; border-bottom: 1px solid var(--line); display: grid; gap: 12px; align-content: start; }
+  .principles li:nth-child(even) { padding-left: 32px; border-left: 1px solid var(--line); }
+  .principles .n { color: var(--text-faint); font-size: 0.8rem; }
+  @media (max-width: 720px) {
+    .principles { grid-template-columns: 1fr; }
+    .principles li:nth-child(even) { padding-left: 0; border-left: 0; }
+  }
+
+  .member { display: grid; gap: 20px; align-content: start; }
+  .member :global(.media) { border-radius: var(--radius-lg); }
+  .member-body { display: grid; gap: 10px; justify-items: start; }
+  .role { font-size: 0.78rem; color: var(--text-faint); }
+  .bio { font-size: 0.97rem; }
+
+  .join { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+  .join p { margin-top: 8px; max-width: 60ch; }
+</style>

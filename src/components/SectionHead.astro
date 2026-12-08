@@ -1,0 +1,20 @@
+---
+interface Props { label: string; title: string; lede?: string; align?: 'left' | 'split' }
+const { label, title, lede, align = 'left' } = Astro.props;
+---
+<header class:list={['sh', `sh-${align}`]}>
+  <div>
+    <span class="eyebrow">{label}</span>
+    <h2 class="h2">{title}</h2>
+  </div>
+  {lede && <p class="lede">{lede}</p>}
+  <slot />
+</header>
+
+<style>
+  .sh { display: grid; gap: 20px; margin-bottom: clamp(36px, 5vw, 64px); }
+  .sh h2 { margin-top: 18px; max-width: 18ch; }
+  .sh-split { grid-template-columns: 1fr 1fr; align-items: end; gap: 32px; }
+  .sh-split .lede { justify-self: end; }
+  @media (max-width: 860px) { .sh-split { grid-template-columns: 1fr; } .sh-split .lede { justify-self: start; } }
+</style>

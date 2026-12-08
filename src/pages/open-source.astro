@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { featuredRepos } from '../data/opensource';
+import { site } from '../data/site';
+---
+<Base title="Open source" description="Open-source libraries and tools from Quiet Terminal Interactive: Clockwork, Neon, SpectatorStreamExporter, Ledger and more.">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Open source</span>
+      <h1 class="h1">Code we’ve released</h1>
+      <p class="lede">We wrote these for our own projects and then published them. Anyone can use them, and most are MIT-licensed.</p>
+    </div>
+  </section>
+
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="grid grid-3">
+        {featuredRepos.map((r) => (
+          <article class="card repo">
+            <div class="repo-top">
+              <span class="mono faint">{r.lang}</span>
+              {r.license && <span class="tag">{r.license}</span>}
+            </div>
+            <h2 class="h3">{r.name}</h2>
+            <p class="muted">{r.blurb}</p>
+            <div class="repo-links">
+              <a class="link-arrow" href={r.href} rel="noopener">GitHub <span>↗</span></a>
+              {r.site && <a class="link-arrow" href={r.site} rel="noopener">Website <span>↗</span></a>}
+              {r.extra && <a class="link-arrow" href={r.extra.href} rel="noopener">{r.extra.label} <span>↗</span></a>}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="relay card">
+        <div>
+          <span class="eyebrow">Public infrastructure</span>
+          <h2 class="h3" style="margin-top:12px">Neon public relay</h2>
+          <p class="muted">We run a public relay server for Neon. You can use it for free while you develop, or run your own from the reference config.</p>
+        </div>
+        <code class="endpoint">neon-relay.quietterminal.co.uk:7777</code>
+      </div>
+
+      <div class="all">
+        <a class="btn" href={site.github} rel="noopener">All our repositories on GitHub <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .repo { display: grid; gap: 14px; align-content: start; }
+  .repo-top { display: flex; justify-content: space-between; align-items: center; min-height: 28px; }
+  .repo-top .mono { font-size: 0.75rem; }
+  .repo p { font-size: 0.97rem; }
+  .repo-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 6px; font-size: 0.92rem; }
+  .relay { margin-top: 24px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; }
+  .relay p { margin-top: 10px; }
+  .endpoint { justify-self: end; font-family: var(--font-mono); font-size: 0.9rem; padding: 14px 18px; border-radius: var(--radius); background: var(--bg-sunken); border: 1px solid var(--line); word-break: break-all; }
+  @media (max-width: 760px) { .relay { grid-template-columns: 1fr; } .endpoint { justify-self: start; } }
+  .all { margin-top: 40px; }
+</style>

@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, socials } from '../data/site';
+
+const topics = [
+  ['general', 'General enquiry'],
+  ['press', 'Press & media'],
+  ['business', 'Business & partnerships'],
+  ['work', 'Working with us'],
+  ['codex', 'Codex access'],
+];
+---
+<Base title="Contact" description="Contact Quiet Terminal Interactive by email or through the contact form.">
+  <section class="page-head">
+    <div class="wrap contact">
+      <div class="intro">
+        <span class="eyebrow">Contact</span>
+        <h1 class="h1">Contact us</h1>
+        <p class="lede">The form comes straight to the three of us, and we usually reply within a few working days. You don’t need a business reason to write. Telling us you like the bears is fine.</p>
+
+        <div class="elsewhere">
+          <span class="eyebrow">Press &amp; media</span>
+          <p style="margin-top:12px"><a class="link" href={`mailto:${site.pressEmail}`}>{site.pressEmail}</a></p>
+        </div>
+
+        <div class="elsewhere">
+          <span class="eyebrow">Elsewhere</span>
+          <ul>
+            {socials.map((s) => <li><a class="link" href={s.href} rel="noopener">{s.label}</a></li>)}
+          </ul>
+        </div>
+      </div>
+
+      <form class="card form" action={site.formspree} method="POST">
+        <div class="row">
+          <label>
+            <span>Name</span>
+            <input name="name" autocomplete="name" required />
+          </label>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" required />
+          </label>
+        </div>
+        <label>
+          <span>Topic</span>
+          <select name="topic" id="topic">
+            {topics.map(([v, l]) => <option value={v}>{l}</option>)}
+          </select>
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows="7" required></textarea>
+        </label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+        <button class="btn btn-primary" type="submit">Send message <span class="arrow">→</span></button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const t = new URLSearchParams(location.search).get('topic');
+  const sel = document.getElementById('topic') as HTMLSelectElement | null;
+  if (t && sel && [...sel.options].some((o) => o.value === t)) sel.value = t;
+</script>
+
+<style>
+  .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .intro h1 { margin: 20px 0 22px; }
+  .elsewhere { margin-top: 48px; }
+  .elsewhere ul { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 16px; }
+  @media (max-width: 900px) { .contact { grid-template-columns: 1fr; } }
+
+  .form { display: grid; gap: 20px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  label { display: grid; gap: 8px; font-size: 0.88rem; font-weight: 500; color: var(--text-muted); }
+  input, select, textarea {
+    font: inherit; font-size: 1rem; color: var(--text); background: var(--bg-sunken);
+    border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 13px 14px; width: 100%;
+    transition: border-color .2s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
+  textarea { resize: vertical; min-height: 160px; }
+  .form .btn { justify-self: start; }
+</style>

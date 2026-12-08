@@ -1,0 +1,162 @@
+---
+import Base from '../../layouts/Base.astro';
+import BearlyStage from '../../components/BearlyStage.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Media from '../../components/Media.astro';
+import { bears } from '../../data/games';
+import { site } from '../../data/site';
+
+const acts = [
+  ['Sleight of Hand Grenade', 'A volunteer picks a card, the magician taps the deck and your assistants have to find it. Then the volunteer sneezes, the cards go everywhere and the stage fans come on.'],
+  ['Knife juggling', 'Throw knives back and forth between bears. The timing has to be exact, and it gets harder after every drink.'],
+  ['Escape acts', 'Chains, padlocks and a tank of water. You can’t get out without your teammates.'],
+  ['Levitation', 'Keep another bear floating above the stage. Try not to sneeze.'],
+];
+
+const facts = [
+  ['Genre', 'Physics party game'],
+  ['Players', '1–4, local co-op'],
+  ['Platforms', 'PC · consoles planned'],
+  ['Status', 'Pre-alpha'],
+  ['Engine', 'Codex'],
+  ['Developer', 'Quiet Terminal Interactive'],
+];
+---
+<Base title="Bearly Magical" description="Bearly Magical is a physics party game for 1–4 players from Quiet Terminal Interactive. Every trick you pull off makes the next one harder.">
+  <section class="bm-hero">
+    <div class="wrap">
+      <BearlyStage>
+        <span class="tag tag-dev"><span class="dot"></span>In development · Pre-alpha</span>
+        <h1 class="bm-title">Bearly Magical</h1>
+        <p class="bm-sub">A magic show where every trick that works makes the next one harder.</p>
+        <div class="btn-row" style="justify-content:center">
+          <a class="btn btn-primary" href="https://discord.com/invite/mxBCtjbWKu" rel="noopener">Follow development <span class="arrow">→</span></a>
+          <a class="btn btn-light" href="#about">About the game</a>
+        </div>
+      </BearlyStage>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div>
+        <span class="eyebrow">The pitch</span>
+        <h2 class="h2">The better the show goes, the harder it is to stand up.</h2>
+      </div>
+      <div class="pitch">
+        <p class="lede">
+          You and your friends play a troupe of bear magicians putting on a show. You saw assistants in half, make each other float and pull rabbits out of hats.
+        </p>
+        <p class="muted">
+          After every trick that works, the troupe takes a swig of Stage Elixir. Each round is a new physics-based act that needs teamwork and good timing, and each swig makes your ragdoll bear a bit harder to steer.
+        </p>
+        <p class="muted">
+          By the last act, the audience may or may not see any actual magic.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="shots reveal">
+        <Media src="https://cdn.quietterminal.co.uk/misc/bearly-magical/Screenshot1.jpg" alt="Bearly Magical gameplay screenshot" ratio="16 / 9" need="Gameplay screenshot · 1920×1080 JPG" />
+        <Media src="https://cdn.quietterminal.co.uk/misc/bearly-magical/Screenshot2.jpg" alt="Bearly Magical gameplay screenshot" ratio="16 / 9" need="Gameplay screenshot · 1920×1080 JPG" />
+        <Media src="https://cdn.quietterminal.co.uk/misc/bearly-magical/Screenshot3.jpg" alt="Bearly Magical gameplay screenshot" ratio="16 / 9" need="Gameplay screenshot · 1920×1080 JPG" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead label="Gameplay" title="The acts" align="split"
+        lede="Each round is a different act with its own physics puzzle. If you pull it off, the troupe drinks, and the next act is harder." />
+      <div class="grid grid-4 reveal">
+        {acts.map(([t, d], i) => (
+          <article class="card feature">
+            <span class="num">ACT {String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h3">{t}</h3>
+            <p>{d}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="elixir reveal">
+        <div class="elixir-meter" aria-hidden="true"><span></span></div>
+        <div>
+          <h3 class="h3">Stage Elixir</h3>
+          <p class="muted">Each success slows your controls down, mixes up your inputs and makes the curtains sway more than they should. Winning a round is the easy part. Staying on your feet while you do it is harder.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cast-section">
+    <div class="wrap">
+      <SectionHead label="The cast" title="The troupe" lede="Bearemy, Beart, Bearthany and Grizear. Natalia Rybicka drew the original character concepts, and Hannah Stewart did the final designs and the art shown here." />
+      <ul class="cast reveal">
+        {bears.map((b) => (
+          <li>
+            <div class="cast-img"><img src={b.img} alt={b.name} width="700" height="900" /></div>
+            <span>{b.name}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap facts-wrap">
+      <dl class="facts">
+        {facts.map(([k, v]) => (<div><dt class="mono faint">{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+      <div class="facts-cta">
+        <p class="muted">There’s no Bearly Magical press kit yet. If you’re writing about the game or making a video, email us and we’ll send what we have.</p>
+        <div class="btn-row">
+          <a class="btn" href="/press/">Press kit</a>
+          <a class="btn" href={`mailto:${site.pressEmail}`}>Email press</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bm-hero { padding-top: calc(var(--nav-h) + 20px); }
+  .bm-title { font-size: clamp(3rem, 9vw, 7rem); letter-spacing: -0.045em; color: #fff3c4; text-shadow: 0 6px 40px rgba(247, 218, 71, 0.3); }
+  .bm-sub { color: rgba(255, 245, 230, 0.8); font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 46ch; }
+  .btn-light { color: #fff3c4; border-color: rgba(255, 243, 196, 0.35); }
+
+  .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 6vw, 96px); }
+  .about h2 { margin-top: 18px; }
+  .pitch { display: grid; gap: 20px; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+
+  .shots { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; }
+  .shots :global(.media) { border-radius: var(--radius-lg); height: 100%; }
+  .shots > :global(:first-child) { grid-row: span 2; }
+  @media (max-width: 760px) { .shots { grid-template-columns: 1fr; grid-template-rows: none; } .shots > :global(:first-child) { grid-row: auto; } }
+
+  .elixir { margin-top: 24px; display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; padding: clamp(22px, 3vw, 32px); border-radius: var(--radius-lg); border: 1px solid rgba(247, 218, 71, 0.2); background: linear-gradient(90deg, rgba(247,218,71,0.06), transparent 60%); }
+  .elixir h3 { margin-bottom: 8px; }
+  .elixir-meter { height: 14px; border-radius: 999px; background: var(--bg-sunken); overflow: hidden; border: 1px solid var(--line); }
+  .elixir-meter span { display: block; height: 100%; width: 72%; background: linear-gradient(90deg, var(--green), var(--yellow), var(--orange), var(--red)); border-radius: inherit; }
+  @media (prefers-reduced-motion: no-preference) {
+    .elixir-meter span { animation: slosh 4s ease-in-out infinite; }
+  }
+  @keyframes slosh { 0%, 100% { width: 38%; } 50% { width: 86%; } }
+  @media (max-width: 700px) { .elixir { grid-template-columns: 1fr; } }
+
+  .cast { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .cast li { display: grid; gap: 12px; text-align: center; font-weight: 600; }
+  .cast-img { background: radial-gradient(70% 60% at 50% 70%, rgba(247,218,71,0.14), transparent 70%), var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px 20px 12px; }
+  .cast img { margin-inline: auto; max-height: 260px; width: auto; }
+  @media (max-width: 760px) { .cast { grid-template-columns: repeat(2, 1fr); } }
+
+  .facts-wrap { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: end; padding-top: 48px; border-top: 1px solid var(--line); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 32px; margin: 0; }
+  .facts dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .facts dd { margin: 6px 0 0; font-weight: 600; }
+  .facts-cta { display: grid; gap: 18px; }
+  @media (max-width: 860px) { .facts-wrap { grid-template-columns: 1fr; } .facts { grid-template-columns: repeat(2, 1fr); } }
+</style>

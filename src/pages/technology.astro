@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Media from '../components/Media.astro';
+
+const pillars = [
+  ['Systemic NPCs', 'NPCs pick what to do based on their needs, their job and what they’re able to do. Nobody writes a script for each situation, so they can deal with things the designers didn’t plan for.'],
+  ['Emergent interactions', 'Separate systems affect each other through shared rules, so situations come up that nobody wrote by hand. They still make sense, because they follow the rules.'],
+  ['Simulation first', 'Game state lives in the simulation. Animations and effects read from it and never change it.'],
+  ['Room to grow', 'A new mechanic is usually a new system. You rarely have to go back and edit the ones that already exist.'],
+];
+
+const systems = [
+  ['Deterministic sim & physics', 'The same inputs produce the same world on every machine. Replays, lockstep multiplayer and reproducible bug reports all depend on this.'],
+  ['Roles, capabilities & needs', 'The NPC model Codex is built around, with a calendar and daily schedules.'],
+  ['Event log & replay', 'Every change to the world is logged. A replay re-runs the simulation from that log, so you can inspect any moment.'],
+  ['Codexscript', 'Our scripting language, forked from GDScript. It adds braces, visibility modifiers, packages, nullable types and overloading.'],
+  ['Procedural generation', 'Seeded generation graphs and run layouts. Every client builds the same world from the same seed.'],
+  ['Dialogue & cutscenes', 'A format for writing dialogue and a runner for it, plus a cutscene player that can pause and resume the simulation.'],
+  ['Neon networking', 'Our UDP networking library, with relay servers we run.'],
+  ['Mods & packaging', 'Mod API v1 and the CodexPack export pipeline, for players who want to mod our games.'],
+];
+---
+<Base title="Technology" description="Codex is the engine Quiet Terminal Interactive builds its games on. This page also covers Clockwork, Neon and our other open-source projects.">
+  <section class="page-head">
+    <div class="wrap head">
+      <div>
+        <span class="eyebrow">Technology</span>
+        <h1 class="h1">Codex Engine</h1>
+        <p class="lede">
+          Codex is the engine we build our games on. It’s based on Godot and focused on simulation: you describe how the world works, and NPC behaviour follows from those rules.
+        </p>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn btn-primary" href="#systems">What’s inside <span class="arrow">↓</span></a>
+          <a class="btn" href="/open-source/">Our open-source tools</a>
+        </div>
+      </div>
+      <div class="art">
+        <Media src="https://cdn.quietterminal.co.uk/misc/CodexLogo.png" alt="Codex Engine logo" ratio="16 / 9" eager />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <SectionHead label="Philosophy" title="Why we built it" align="split"
+        lede="In most engines, every NPC follows a script someone wrote for it. That’s fine for a linear game. In a big world, characters can only react to what someone thought to write, and players notice quickly." />
+      <div class="grid grid-4 reveal">
+        {pillars.map(([t, d], i) => (
+          <article class="card feature">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h3">{t}</h3>
+            <p>{d}</p>
+          </article>
+        ))}
+      </div>
+      <p class="quote reveal">
+        When a player wonders <em>“can I do that?”</em>, we want the answer to be yes as often as possible.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="systems">
+    <div class="wrap">
+      <SectionHead label="Inside Codex" title="What’s built so far" lede="Codex 1.0 is still in development. Everything below already works and is used in our games." />
+      <dl class="systems reveal">
+        {systems.map(([t, d]) => (<div><dt>{t}</dt><dd>{d}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="licence card reveal">
+        <div>
+          <span class="eyebrow">Licensing</span>
+          <h2 class="h3" style="margin-top:14px">Licence and access</h2>
+        </div>
+        <div class="muted lic-copy">
+          <p>
+            Codex is closed source and only used inside QTI. It’s covered by the <a class="link" href="/license/">QTI General License 3.0</a>. It’s built on <a class="link" href="https://godotengine.org" rel="noopener">Godot Engine</a>, and the Godot parts stay under the MIT licence. We extended Godot because it didn’t have the tools we needed.
+          </p>
+          <p>
+            We may open-source Codex one day, but there’s no date for that. Collaborators who need access can <a class="link" href="/contact/">contact us</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead label="More from the studio" title="Other projects" />
+      <div class="grid grid-2 reveal">
+        <a class="card tool" href="https://clockwork.quietterminal.co.uk/" rel="noopener">
+          <img src="https://cdn.quietterminal.co.uk/misc/ClockworkLogo.png" alt="" width="56" height="56" />
+          <h3 class="h3">Clockwork <span aria-hidden="true">↗</span></h3>
+          <p class="muted">Our open-source TypeScript game engine for web and desktop. It has an ECS, a scheduler, an asset pipeline and a WebGL2 renderer.</p>
+        </a>
+        <a class="card tool" href="/open-source/">
+          <span class="tool-glyph mono" aria-hidden="true">&lt;/&gt;</span>
+          <h3 class="h3">Open-source tools <span aria-hidden="true">→</span></h3>
+          <p class="muted">Neon, its public relay, a Godot live-video exporter, a self-hosted team workspace and a few smaller projects. All on GitHub.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .art { border-radius: var(--radius-lg); overflow: hidden; background: #0c0b12; border: 1px solid var(--line); }
+  @media (max-width: 960px) { .head { grid-template-columns: 1fr; } }
+
+  .quote { margin-top: clamp(40px, 6vw, 72px); font: 600 clamp(1.3rem, 2.6vw, 2rem)/1.3 var(--font-display); letter-spacing: -0.02em; max-width: 32ch; }
+  .quote em { font-style: normal; background: var(--spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .systems { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; border-top: 1px solid var(--line); }
+  .systems > div { padding: 24px 24px 24px 0; border-bottom: 1px solid var(--line); }
+  .systems > div:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--line); }
+  .systems dt { font-weight: 700; font-family: var(--font-display); font-size: 1.15rem; letter-spacing: -0.01em; }
+  .systems dd { margin: 8px 0 0; color: var(--text-muted); font-size: 0.98rem; }
+  @media (max-width: 720px) {
+    .systems { grid-template-columns: 1fr; }
+    .systems > div:nth-child(even) { padding-left: 0; border-left: 0; }
+  }
+
+  .licence { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; }
+  .lic-copy { display: grid; gap: 14px; }
+  @media (max-width: 760px) { .licence { grid-template-columns: 1fr; } }
+
+  .tool { display: grid; gap: 14px; justify-items: start; text-decoration: none; transition: border-color .25s; }
+  .tool:hover { border-color: var(--line-strong); }
+  .tool img { width: 56px; height: 56px; }
+  .tool-glyph { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 12px; background: var(--surface); font-size: 1rem; }
+</style>

@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import GameCard from '../../components/GameCard.astro';
+import { games, upcoming } from '../../data/games';
+---
+<Base title="Games" description="Games from Quiet Terminal Interactive, including Bearly Magical.">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Games</span>
+      <h1 class="h1">Our games</h1>
+      <p class="lede">Bearly Magical is in development. Three more games are in pre-production.</p>
+    </div>
+  </section>
+
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="grid">
+        {games.map((g) => <GameCard game={g} wide />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <span class="eyebrow">Coming later</span>
+      <ul class="later">
+        {upcoming.map((u) => (
+          <li>
+            <span class="name">{u.name}</span>
+            <span class="tag tag-pre">{u.status}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="muted note">We’ll say more about these once there’s something to show. News goes to <a class="link" href="https://discord.com/invite/mxBCtjbWKu" rel="noopener">our Discord</a> first.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .later { list-style: none; margin-top: 24px; border-top: 1px solid var(--line); }
+  .later li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .later .name { font: 700 clamp(1.3rem, 2.6vw, 2rem)/1.1 var(--font-display); letter-spacing: -0.025em; }
+  .note { margin-top: 24px; }
+</style>

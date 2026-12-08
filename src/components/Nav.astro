@@ -1,0 +1,89 @@
+---
+import { nav, site } from '../data/site';
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => { const h = href.replace(/\/$/, ''); return current === h || current.startsWith(h + '/'); };
+---
+<header class="nav" data-nav>
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" aria-label="Quiet Terminal Interactive, home">
+      <img src={site.logoMark} alt="" width="30" height="30" />
+      <span class="wordmark">quiet terminal interactive<span class="caret" aria-hidden="true"></span></span>
+    </a>
+
+    <nav aria-label="Primary">
+      <ul class="links" id="nav-links">
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+        <li class="cta-li"><a href="/contact/" class="btn btn-primary nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" data-menu>
+      <span class="sr-only">Menu</span>
+      <span class="bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const nav = document.querySelector('[data-nav]') as HTMLElement;
+  const btn = document.querySelector('[data-menu]') as HTMLButtonElement;
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    nav.classList.toggle('open', !open);
+    document.body.style.overflow = open ? '' : 'hidden';
+  });
+</script>
+
+<style>
+  .nav {
+    position: fixed; inset: 0 0 auto; z-index: 100; height: var(--nav-h);
+    transition: background-color .25s, border-color .25s;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.scrolled, .nav.open {
+    background: rgba(34, 32, 52, 0.86);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    border-bottom-color: var(--line);
+  }
+  .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 30px; height: 30px; }
+  .wordmark { font: 500 0.95rem/1 var(--font-mono); letter-spacing: -0.01em; white-space: nowrap; }
+  @media (max-width: 400px) { .wordmark { font-size: 0.82rem; } .brand { gap: 10px; } }
+  .wordmark .caret { width: 0.55em; color: var(--text-muted); }
+
+  .links { list-style: none; display: flex; align-items: center; gap: 6px; }
+  .links a:not(.btn) {
+    display: block; padding: 10px 14px; border-radius: 999px; text-decoration: none;
+    font-size: 0.94rem; font-weight: 500; color: var(--text-muted); transition: color .2s, background-color .2s;
+  }
+  .links a:not(.btn):hover { color: var(--text); }
+  .links a[aria-current='page'] { color: var(--text); background: rgba(255,255,255,0.07); }
+  .nav-cta { height: 40px; padding: 0 18px; margin-left: 10px; }
+
+  .menu-btn { display: none; background: none; border: 0; padding: 12px; margin-right: -12px; color: var(--text); cursor: pointer; }
+  .bars { display: grid; gap: 6px; width: 22px; }
+  .bars span { height: 1.5px; background: currentColor; transition: transform .25s; }
+  .menu-btn[aria-expanded='true'] .bars span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] .bars span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+  @media (max-width: 820px) {
+    .menu-btn { display: block; }
+    .links {
+      position: fixed; inset: var(--nav-h) 0 0; flex-direction: column; align-items: stretch; gap: 0;
+      padding: 24px var(--gutter); background: var(--bg);
+      visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s;
+    }
+    .nav.open .links { visibility: visible; opacity: 1; }
+    .links a:not(.btn) { font: 600 1.75rem/1.2 var(--font-display); letter-spacing: -0.02em; padding: 14px 0; color: var(--text); border-radius: 0; border-bottom: 1px solid var(--line); background: none !important; }
+    .cta-li { margin-top: 28px; }
+    .nav-cta { margin: 0; height: 52px; width: 100%; justify-content: center; }
+  }
+</style>

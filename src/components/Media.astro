@@ -1,0 +1,54 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  src: string;
+  alt: string;
+  ratio?: string; // CSS aspect-ratio, e.g. "16 / 9"
+  need?: string; // e.g. "Key art · 2560×1440 JPG"
+  class?: string;
+  fit?: 'cover' | 'contain';
+  eager?: boolean;
+}
+
+const { src, alt, ratio = '16 / 9', need, class: cls = '', fit = 'cover', eager = false } = Astro.props;
+const isRemote = /^https?:/.test(src);
+const missing = !isRemote && !fs.existsSync(path.join(process.cwd(), 'public', src));
+---
+
+<div class:list={['media', cls, { 'is-missing': missing }]} style={`aspect-ratio:${ratio}`}>
+  {!missing && (
+    <img
+      src={src}
+      alt={alt}
+      style={`object-fit:${fit}`}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      onerror="this.parentElement.classList.add('is-missing')"
+    />
+  )}
+  <span class="ph-label" aria-hidden={missing ? undefined : 'true'}>
+    <span class="ph-k">image needed</span>
+    <span class="ph-v">{need ?? alt}</span>
+    <span class="ph-p">{isRemote ? src.replace(/^https?:\/\//, '') : `public${src}`}</span>
+  </span>
+</div>
+
+<style>
+  .media { position: relative; overflow: hidden; width: 100%; border-radius: inherit; background: var(--surface); }
+  .media img { position: absolute; inset: 0; width: 100%; height: 100%; color: transparent; }
+  .ph-label { display: none; }
+
+  .media.is-missing {
+    display: grid; place-items: center;
+    background:
+      repeating-linear-gradient(135deg, transparent 0 14px, rgba(255,255,255,0.03) 14px 15px),
+      var(--bg-sunken);
+  }
+  .media.is-missing img { display: none; }
+  .media.is-missing .ph-label { display: grid; gap: 6px; text-align: center; padding: 16px; font-family: var(--font-mono); font-size: 0.72rem; }
+  .ph-k { color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.08em; }
+  .ph-v { color: var(--text-muted); font-size: 0.82rem; }
+  .ph-p { color: var(--text-faint); opacity: 0.7; word-break: break-all; }
+</style>

@@ -1,0 +1,5 @@
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+RewriteRule ^about-codex/?$ /technology/ [R=301,L]

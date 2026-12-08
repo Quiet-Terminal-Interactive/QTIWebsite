@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Not found">
+  <section class="page-head nf">
+    <div class="wrap">
+      <p class="mono faint">$ cd ./that-page<br />cd: no such file or directory</p>
+      <h1 class="h1">That page doesn’t exist.</h1>
+      <div class="btn-row"><a class="btn btn-primary" href="/">Go to the home page <span class="arrow">→</span></a><a class="btn" href="/games/">Our games</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 70vh; }
+  .nf h1 { margin: 20px 0 32px; }
+</style>

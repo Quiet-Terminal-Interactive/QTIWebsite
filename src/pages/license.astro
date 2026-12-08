@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content } from '../content/license.md';
+---
+<Base title="QTI General License 3.0" description="The QTI General License 3.0, covering Quiet Terminal Interactive's internal and published works.">
+  <section class="page-head">
+    <div class="wrap wrap-narrow">
+      <span class="eyebrow">Legal</span>
+      <h1 class="h1">QTI General License 3.0</h1>
+      <p class="muted">Copyright © 2026 Quiet Terminal Interactive</p>
+      <div class="btn-row" style="margin-top:28px">
+        <a class="btn" href="/license/markdown/">View as Markdown</a>
+        <a class="btn" href="/license.md" download="LICENSE.md">Download .md <span class="arrow">↓</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap wrap-narrow">
+      <div class="prose lic"><Content /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* The Markdown source carries its own title + copyright line; the page header already shows them. */
+  .lic > :global(h1:first-child),
+  .lic > :global(h1:first-child + p),
+  .lic > :global(h1:first-child + p + hr) { display: none; }
+</style>
