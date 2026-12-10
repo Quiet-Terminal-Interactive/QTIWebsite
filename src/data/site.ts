@@ -3,7 +3,7 @@ export const site = {
   short: 'Quiet Terminal',
   tagline: 'Being generic was never an option.',
   description:
-    'Quiet Terminal Interactive is a three-person indie game studio in the UK. We’re making Bearly Magical, a physics party game, on our own engine, Codex.',
+    'Quiet Terminal Interactive is a three-person indie game studio in the UK. We’re making Bearly Magical, a physics party game, on our own engine, QUADE.',
   url: 'https://quietterminal.co.uk',
   cdn: 'https://cdn.quietterminal.co.uk',
   misc: 'https://cdn.quietterminal.co.uk/misc',

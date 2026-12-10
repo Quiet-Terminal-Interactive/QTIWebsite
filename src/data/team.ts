@@ -3,7 +3,7 @@ export const team = [
     name: 'Kohan Mathers',
     role: 'Founder · Lead Developer',
     img: 'https://cdn.quietterminal.co.uk/misc/KohanMTT.jpg',
-    bio: 'Started the studio and writes most of the code: gameplay, the Codex engine and our account services. Will argue about game design for hours, given the chance.',
+    bio: 'Started the studio and writes most of the code: gameplay, QUADE and our account services. Will argue about game design for hours, given the chance.',
     link: { label: 'kmathers.co.uk', href: 'https://kmathers.co.uk' },
   },
   {

@@ -12,23 +12,23 @@ const pillars = [
 
 const systems = [
   ['Deterministic sim & physics', 'The same inputs produce the same world on every machine. Replays, lockstep multiplayer and reproducible bug reports all depend on this.'],
-  ['Roles, capabilities & needs', 'The NPC model Codex is built around, with a calendar and daily schedules.'],
+  ['Roles, capabilities & needs', 'The NPC model QUADE is built around, with a calendar and daily schedules.'],
   ['Event log & replay', 'Every change to the world is logged. A replay re-runs the simulation from that log, so you can inspect any moment.'],
-  ['Codexscript', 'Our scripting language, forked from GDScript. It adds braces, visibility modifiers, packages, nullable types and overloading.'],
+  ['Quadescript', 'Our scripting language, forked from GDScript. It adds braces, visibility modifiers, packages, nullable types and overloading.'],
   ['Procedural generation', 'Seeded generation graphs and run layouts. Every client builds the same world from the same seed.'],
   ['Dialogue & cutscenes', 'A format for writing dialogue and a runner for it, plus a cutscene player that can pause and resume the simulation.'],
   ['Neon networking', 'Our UDP networking library, with relay servers we run.'],
-  ['Mods & packaging', 'Mod API v1 and the CodexPack export pipeline, for players who want to mod our games.'],
+  ['Mods & packaging', 'Mod API v1 and the QuadePack export pipeline, for players who want to mod our games.'],
 ];
 ---
-<Base title="Technology" description="Codex is the engine Quiet Terminal Interactive builds its games on. This page also covers Clockwork, Neon and our other open-source projects.">
+<Base title="Technology" description="QTI's Unreasonably Awesome Deterministic Engine (or QUADE for short) is the engine Quiet Terminal Interactive builds its games on. This page also covers Clockwork, Neon and our other open-source projects.">
   <section class="page-head">
     <div class="wrap head">
       <div>
         <span class="eyebrow">Technology</span>
-        <h1 class="h1">Codex Engine</h1>
+        <h1 class="h1">QUADE</h1>
         <p class="lede">
-          Codex is the engine we build our games on. It’s based on Godot and focused on simulation: you describe how the world works, and NPC behaviour follows from those rules.
+          QUADE is the engine we build our games on. It’s based on Godot and focused on simulation: you describe how the world works, and NPC behaviour follows from those rules.
         </p>
         <div class="btn-row" style="margin-top:28px">
           <a class="btn btn-primary" href="#systems">What’s inside <span class="arrow">↓</span></a>
@@ -36,7 +36,7 @@ const systems = [
         </div>
       </div>
       <div class="art">
-        <Media src="https://cdn.quietterminal.co.uk/misc/CodexLogo.png" alt="Codex Engine logo" ratio="16 / 9" eager />
+        <Media src="https://cdn.quietterminal.co.uk/misc/QUADELogo.png" alt="QUADE Engine logo" ratio="16 / 9" eager />
       </div>
     </div>
   </section>
@@ -62,7 +62,7 @@ const systems = [
 
   <section class="section" id="systems">
     <div class="wrap">
-      <SectionHead label="Inside Codex" title="What’s built so far" lede="Codex 1.0 is still in development. Everything below already works and is used in our games." />
+      <SectionHead label="Inside QUADE" title="What’s built so far" lede="QUADE 1.0 is still in development. Everything below already works and is used in our games." />
       <dl class="systems reveal">
         {systems.map(([t, d]) => (<div><dt>{t}</dt><dd>{d}</dd></div>))}
       </dl>
@@ -78,10 +78,10 @@ const systems = [
         </div>
         <div class="muted lic-copy">
           <p>
-            Codex is closed source and only used inside QTI. It’s covered by the <a class="link" href="/license/">QTI General License 3.0</a>. It’s built on <a class="link" href="https://godotengine.org" rel="noopener">Godot Engine</a>, and the Godot parts stay under the MIT licence. We extended Godot because it didn’t have the tools we needed.
+            QUADE is closed source and only used inside QTI. It’s covered by the <a class="link" href="/license/">QTI General License 3.0</a>. It’s built on <a class="link" href="https://godotengine.org" rel="noopener">Godot Engine</a>, and the Godot parts stay under the MIT licence. We extended Godot because it didn’t have the tools we needed.
           </p>
           <p>
-            We may open-source Codex one day, but there’s no date for that. Collaborators who need access can <a class="link" href="/contact/">contact us</a>.
+            We may open-source QUADE one day, but there’s no date for that. Collaborators who need access can <a class="link" href="/contact/">contact us</a>.
           </p>
         </div>
       </div>

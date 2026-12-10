@@ -7,7 +7,7 @@ import Media from '../components/Media.astro';
 import { games, upcoming } from '../data/games';
 import { team } from '../data/team';
 
-const codexSystems = [
+const quadeSystems = [
   ['Deterministic simulation', 'The same inputs give the same result on any machine.'],
   ['Systemic NPCs', 'Characters have jobs, needs and daily schedules, and decide what to do based on them.'],
   ['Event log & replay', 'Every change to the world is logged, so any session can be replayed.'],
@@ -28,12 +28,12 @@ const codexSystems = [
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/games/">See our games <span class="arrow">→</span></a>
-        <a class="btn" href="/technology/">The Codex engine</a>
+        <a class="btn" href="/technology/">QUADE</a>
       </div>
     </div>
     <div class="wrap hero-foot">
       <div><span class="mono faint">Now in development</span><a href="/games/bearly-magical/" class="link">Bearly Magical</a></div>
-      <div><span class="mono faint">Engine</span><a href="/technology/" class="link">Codex 1.0-dev</a></div>
+      <div><span class="mono faint">Engine</span><a href="/technology/" class="link">QUADE 1.0-dev</a></div>
       <div><span class="mono faint">Find us</span><a href="https://discord.com/invite/mxBCtjbWKu" class="link" rel="noopener">Discord ↗</a></div>
     </div>
   </section>
@@ -80,19 +80,19 @@ const codexSystems = [
     <div class="wrap tech">
       <div class="tech-copy reveal">
         <span class="eyebrow">Technology</span>
-        <h2 class="h2">Codex, our engine</h2>
+        <h2 class="h2">QUADE, our engine</h2>
         <p class="lede">
-          We build our games on Codex, an engine we made on top of Godot. You set up rules for how the world works and characters act on them. A guard has a job, a set of things they can do and needs to take care of, and works out what to do next from those.
+          We build our games on QUADE, an engine we made on top of Godot. You set up rules for how the world works and characters act on them. A guard has a job, a set of things they can do and needs to take care of, and works out what to do next from those.
         </p>
         <ul class="sys">
-          {codexSystems.map(([t, d]) => (
+          {quadeSystems.map(([t, d]) => (
             <li><strong>{t}</strong><span>{d}</span></li>
           ))}
         </ul>
-        <a class="link-arrow" href="/technology/">More about Codex <span>→</span></a>
+        <a class="link-arrow" href="/technology/">More about QUADE <span>→</span></a>
       </div>
       <div class="tech-art reveal">
-        <Media src="https://cdn.quietterminal.co.uk/misc/CodexLogo.png" alt="Codex Engine logo: an open book reading CODEX ENGINE" ratio="16 / 9" fit="cover" />
+        <Media src="https://cdn.quietterminal.co.uk/misc/QUADELogo.png" alt="QUADE logo: an open book reading QUADE | QTI's Unreasonably Awesome Determinstic Engine" ratio="16 / 9" fit="cover" />
       </div>
     </div>
   </section>
